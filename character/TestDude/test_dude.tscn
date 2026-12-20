@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://0kgjdx0xx0xv"]
+
+[ext_resource type="Texture2D" uid="uid://guxsrocg765b" path="res://assets/character/TestDude/test.png" id="1_hkqx3"]
+[ext_resource type="Script" uid="uid://cfjoyarqrxp48" path="res://character/TestDude/test_dude.gd" id="1_y1uya"]
+[ext_resource type="StyleBox" uid="uid://88ysq2dcqs2w" path="res://styles/life_bar/background.tres" id="3_6o00n"]
+[ext_resource type="StyleBox" uid="uid://bhj7i41a4fgdl" path="res://styles/life_bar/fill.tres" id="4_83lxc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4ma7"]
+size = Vector2(14, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hkqx3"]
+size = Vector2(12, 12)
+
+[node name="TestDude" type="CharacterBody2D" unique_id=1817606473]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_y1uya")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1896794620]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_g4ma7")
+
+[node name="Test" type="Sprite2D" parent="." unique_id=26328646]
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("1_hkqx3")
+
+[node name="HitBox" type="CollisionShape2D" parent="." unique_id=590925997]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_hkqx3")
+debug_color = Color(0.9629546, 6.738305e-07, 0.5043789, 0.41960785)
+
+[node name="Life" type="ProgressBar" parent="." unique_id=796916419]
+offset_left = -14.0
+offset_top = -16.0
+offset_right = 14.0
+offset_bottom = -10.0
+theme_override_styles/background = ExtResource("3_6o00n")
+theme_override_styles/fill = ExtResource("4_83lxc")
+value = 100.0
+show_percentage = false
+
+[node name="Death" type="Timer" parent="." unique_id=1952889777]
+wait_time = 3.0
+one_shot = true
