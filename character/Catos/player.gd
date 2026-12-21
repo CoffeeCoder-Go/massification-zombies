@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func hit(body:Node2D):
 	if body is CharacterBody2D and body.name != "Player":
-		body.damage(50);
+		body.core.damage(50);
 		$Hit.play();
 	
 func _physics_process(delta: float) -> void:

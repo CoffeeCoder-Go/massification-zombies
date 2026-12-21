@@ -2,9 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://c4dih57dc2a5a" path="res://assets/character/Skeleton/idle.png" id="1_73cx6"]
 [ext_resource type="Script" uid="uid://cxsjlr20kve2b" path="res://character/Skeleton/skeleton.gd" id="1_tsdx0"]
+[ext_resource type="Texture2D" uid="uid://dq8s5try5xv8q" path="res://assets/character/Skeleton/knockback.png" id="3_rayxo"]
 [ext_resource type="Texture2D" uid="uid://lrahxkmt82ts" path="res://assets/character/Skeleton/walking.png" id="3_y7eqy"]
 [ext_resource type="StyleBox" uid="uid://88ysq2dcqs2w" path="res://styles/life_bar/background.tres" id="4_ghlk7"]
 [ext_resource type="StyleBox" uid="uid://bhj7i41a4fgdl" path="res://styles/life_bar/fill.tres" id="5_rayxo"]
+[ext_resource type="Script" uid="uid://sjry2k8t1vw8" path="res://character/Skeleton/skeleton_core.gd" id="7_s4d1g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_my35s"]
 size = Vector2(10, 4)
@@ -24,6 +26,26 @@ region = Rect2(0, 32, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ghlk7"]
 atlas = ExtResource("1_73cx6")
 region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ump4f"]
+atlas = ExtResource("3_rayxo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeclh"]
+atlas = ExtResource("3_rayxo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0daf"]
+atlas = ExtResource("3_rayxo")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b40iv"]
+atlas = ExtResource("3_rayxo")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6km38"]
+atlas = ExtResource("3_rayxo")
+region = Rect2(0, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rayxo"]
 atlas = ExtResource("3_y7eqy")
@@ -62,6 +84,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ump4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oeclh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0daf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b40iv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6km38")
+}],
+"loop": true,
+"name": &"knockbacking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_rayxo")
 }, {
 "duration": 1.0,
@@ -92,30 +134,38 @@ shape = SubResource("RectangleShape2D_my35s")
 
 [node name="Texture" type="AnimatedSprite2D" parent="." unique_id=2050112141]
 sprite_frames = SubResource("SpriteFrames_rayxo")
-animation = &"walking"
+animation = &"knockbacking"
 autoplay = "idle"
 
-[node name="Right" type="RayCast2D" parent="." unique_id=2134744245]
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=129738583]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ghlk7")
+
+[node name="Core" type="Node2D" parent="." unique_id=1929428638 node_paths=PackedStringArray("texture")]
+script = ExtResource("7_s4d1g")
+texture = NodePath("../Texture")
+
+[node name="Right" type="RayCast2D" parent="Core" unique_id=2134744245]
 target_position = Vector2(15, 0)
 collision_mask = 5
 
-[node name="Left" type="RayCast2D" parent="." unique_id=2008690233]
+[node name="Left" type="RayCast2D" parent="Core" unique_id=2008690233]
 target_position = Vector2(-15, 0)
 collision_mask = 5
 
-[node name="Down" type="RayCast2D" parent="." unique_id=1442273842]
+[node name="Down" type="RayCast2D" parent="Core" unique_id=1442273842]
 target_position = Vector2(0, 15)
 collision_mask = 5
 
-[node name="Up" type="RayCast2D" parent="." unique_id=302987616]
+[node name="Up" type="RayCast2D" parent="Core" unique_id=302987616]
 target_position = Vector2(0, -15)
 collision_mask = 5
 
-[node name="Timer" type="Timer" parent="." unique_id=1741398180]
+[node name="Timer" type="Timer" parent="Core" unique_id=1741398180]
 wait_time = 2.0
 autostart = true
 
-[node name="LifeBar" type="ProgressBar" parent="." unique_id=647396987]
+[node name="LifeBar" type="ProgressBar" parent="Core" unique_id=647396987]
 offset_left = -11.0
 offset_top = -21.319973
 offset_right = 10.999998
@@ -124,7 +174,3 @@ scale = Vector2(1, 1.0800012)
 theme_override_styles/background = ExtResource("4_ghlk7")
 theme_override_styles/fill = ExtResource("5_rayxo")
 show_percentage = false
-
-[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=129738583]
-position = Vector2(0, -4)
-shape = SubResource("RectangleShape2D_ghlk7")
