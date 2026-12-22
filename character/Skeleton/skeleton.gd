@@ -7,14 +7,21 @@ enum STATE {
 };
 
 @onready var core = $Core;
+@onready var knockback_time = $KnockbackTime;
 @export var state: STATE;
 
 func _ready() -> void:
 	state = STATE.IDLE;
 	core.init();
+	knockback_time.timeout.connect(knockback_end)
+
+func knockback_end():
+	go_to_idle_state();
+	print("Hello")
 	
 func _physics_process(delta: float) -> void:
 	$Core.update();
+
 	
 	match state:
 		STATE.IDLE:
@@ -33,6 +40,12 @@ func go_to_idle_state():
 func go_to_walking_state():
 	state = STATE.WALKING;
 	$Texture.play("walking");
+	
+func go_to_knockback_state(damage: int):
+	velocity = core.knockback(damage);
+	state = STATE.KNOCKBACK;
+	knockback_time.start();
+	$Texture.play("knockbacking");
 	
 func knockback_state():
 	pass

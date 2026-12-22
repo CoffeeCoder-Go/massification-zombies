@@ -11,6 +11,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_my35s"]
 size = Vector2(10, 4)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_awqx2"]
+atlas = ExtResource("3_rayxo")
+region = Rect2(0, 64, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tsdx0"]
 atlas = ExtResource("1_73cx6")
 region = Rect2(0, 0, 32, 32)
@@ -67,6 +71,14 @@ region = Rect2(0, 64, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_awqx2")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_tsdx0")
 }, {
 "duration": 1.0,
@@ -98,7 +110,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6km38")
 }],
-"loop": true,
+"loop": false,
 "name": &"knockbacking",
 "speed": 5.0
 }, {
@@ -134,7 +146,7 @@ shape = SubResource("RectangleShape2D_my35s")
 
 [node name="Texture" type="AnimatedSprite2D" parent="." unique_id=2050112141]
 sprite_frames = SubResource("SpriteFrames_rayxo")
-animation = &"knockbacking"
+animation = &"dead"
 autoplay = "idle"
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=129738583]
@@ -161,7 +173,7 @@ collision_mask = 5
 target_position = Vector2(0, -15)
 collision_mask = 5
 
-[node name="Timer" type="Timer" parent="Core" unique_id=1741398180]
+[node name="Delay" type="Timer" parent="Core" unique_id=1741398180]
 wait_time = 2.0
 autostart = true
 
@@ -174,3 +186,11 @@ scale = Vector2(1, 1.0800012)
 theme_override_styles/background = ExtResource("4_ghlk7")
 theme_override_styles/fill = ExtResource("5_rayxo")
 show_percentage = false
+
+[node name="DeadTime" type="Timer" parent="Core" unique_id=255196783]
+wait_time = 2.0
+one_shot = true
+
+[node name="KnockbackTime" type="Timer" parent="." unique_id=1542349529]
+wait_time = 3.0
+one_shot = true
