@@ -13,11 +13,15 @@ enum STATE {
 func _ready() -> void:
 	state = STATE.IDLE;
 	core.init();
-	knockback_time.timeout.connect(knockback_end)
+	knockback_time.timeout.connect(knockback_end);
+	$Texture.animation_finished.connect(animation_fin);
+
+func animation_fin():
+	if $Texture.animation == &"knockbacking":
+		velocity = Vector2.ZERO
 
 func knockback_end():
 	go_to_idle_state();
-	print("Hello")
 	
 func _physics_process(delta: float) -> void:
 	$Core.update();
@@ -43,9 +47,9 @@ func go_to_walking_state():
 	
 func go_to_knockback_state(damage: int):
 	velocity = core.knockback(damage);
-	state = STATE.KNOCKBACK;
 	knockback_time.start();
 	$Texture.play("knockbacking");
+	state = STATE.KNOCKBACK;
 	
 func knockback_state():
 	pass

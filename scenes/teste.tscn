@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://33k7hggh2x8u" path="res://assets/road_tile.png" id="4_8cswh"]
 [ext_resource type="Texture2D" uid="uid://du3e2aur6jmqc" path="res://assets/road_tile_2.png" id="5_6cgey"]
 [ext_resource type="PackedScene" uid="uid://d2mq0h2d4q0yp" path="res://character/Skeleton/skeleton.tscn" id="5_8cswh"]
+[ext_resource type="Script" uid="uid://cn320g4nts6y7" path="res://systems/mapa_viewport.gd" id="6_6cgey"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2gqm3"]
 texture = ExtResource("1_kta4m")
@@ -74,6 +75,19 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_mjdn2")
 sources/1 = SubResource("TileSetAtlasSource_375g6")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cswh"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 1)
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 7
+
 [node name="Teste" type="Node2D" unique_id=1663796407]
 
 [node name="Calcada" type="TileMapLayer" parent="." unique_id=126066940]
@@ -88,4 +102,28 @@ tile_set = SubResource("TileSet_8ytie")
 position = Vector2(61, 354)
 
 [node name="Player" parent="." unique_id=653638085 instance=ExtResource("2_2gqm3")]
+visibility_layer = 3
 position = Vector2(239, 350)
+
+[node name="Control" type="CanvasLayer" parent="." unique_id=1109675526]
+
+[node name="MapaDecoration" type="PanelContainer" parent="Control" unique_id=1717453162]
+layout_direction = 2
+offset_left = 6.0000153
+offset_top = 9.000015
+offset_right = 530.0
+offset_bottom = 533.0
+scale = Vector2(0.12886205, 0.11982366)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cswh")
+
+[node name="Mapa" type="SubViewportContainer" parent="Control/MapaDecoration" unique_id=327429035]
+layout_mode = 2
+
+[node name="MapaViewport" type="SubViewport" parent="Control/MapaDecoration/Mapa" unique_id=1224002034 node_paths=PackedStringArray("pivot")]
+handle_input_locally = false
+render_target_update_mode = 4
+script = ExtResource("6_6cgey")
+pivot = NodePath("../../../../Player")
+
+[node name="Camera2D" type="Camera2D" parent="Control/MapaDecoration/Mapa/MapaViewport" unique_id=537370064]
+zoom = Vector2(1.5, 1.5)

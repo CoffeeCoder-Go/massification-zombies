@@ -31,8 +31,6 @@ func update():
 		texture.play("dead");
 		return;
 	
-	
-	
 	if $Right.is_colliding():
 		direction = 3;
 	elif $Up.is_colliding():
@@ -51,7 +49,6 @@ func knockback(damage: int):
 	return velocity
 
 func damage(damage: int):
-	knockback(damage);
 	life = clampi(life-damage,0,100);
 	
 func move():
