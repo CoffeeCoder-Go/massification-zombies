@@ -6,7 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://lrahxkmt82ts" path="res://assets/character/Skeleton/walking.png" id="3_y7eqy"]
 [ext_resource type="StyleBox" uid="uid://88ysq2dcqs2w" path="res://styles/life_bar/background.tres" id="4_ghlk7"]
 [ext_resource type="StyleBox" uid="uid://bhj7i41a4fgdl" path="res://styles/life_bar/fill.tres" id="5_rayxo"]
-[ext_resource type="Script" uid="uid://sjry2k8t1vw8" path="res://character/Skeleton/skeleton_core.gd" id="7_s4d1g"]
+[ext_resource type="Script" uid="uid://sjry2k8t1vw8" path="res://modules/enemy_core.gd" id="5_s4d1g"]
+[ext_resource type="Script" uid="uid://bf7ufafyw2oec" path="res://modules/hunter_core.gd" id="8_weyjy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_weyjy"]
+radius = 64.00781
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_my35s"]
 size = Vector2(10, 4)
@@ -140,22 +144,50 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_tsdx0")
 
+[node name="Hunter" type="Node2D" parent="." unique_id=870098200 node_paths=PackedStringArray("area", "enemy", "directions")]
+script = ExtResource("8_weyjy")
+area = NodePath("HunterInitArea")
+enemy = NodePath("..")
+directions = {
+"down": NodePath("../Core/Down"),
+"left": NodePath("../Core/Left"),
+"right": NodePath("../Core/Right"),
+"up": NodePath("../Core/Up")
+}
+
+[node name="HunterInitArea" type="Area2D" parent="Hunter" unique_id=2026523030]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hunter/HunterInitArea" unique_id=1768471658]
+shape = SubResource("CircleShape2D_weyjy")
+debug_color = Color(1, 0.1254902, 0, 0.41960785)
+
 [node name="Collisao" type="CollisionShape2D" parent="." unique_id=1835401276]
 position = Vector2(0, 14)
 shape = SubResource("RectangleShape2D_my35s")
 
 [node name="Texture" type="AnimatedSprite2D" parent="." unique_id=2050112141]
 sprite_frames = SubResource("SpriteFrames_rayxo")
-animation = &"dead"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=129738583]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_ghlk7")
 
-[node name="Core" type="Node2D" parent="." unique_id=1929428638 node_paths=PackedStringArray("texture")]
-script = ExtResource("7_s4d1g")
+[node name="Core" type="Node2D" parent="." unique_id=1929428638 node_paths=PackedStringArray("texture", "delays", "dead", "directions", "hunter_core", "lifeBar")]
+script = ExtResource("5_s4d1g")
 texture = NodePath("../Texture")
+delays = NodePath("Delay")
+dead = NodePath("DeadTime")
+directions = {
+"down": NodePath("Down"),
+"left": NodePath("Left"),
+"right": NodePath("Right"),
+"up": NodePath("Up")
+}
+hunter_core = NodePath("../Hunter")
+lifeBar = NodePath("LifeBar")
 
 [node name="Right" type="RayCast2D" parent="Core" unique_id=2134744245]
 target_position = Vector2(15, 0)

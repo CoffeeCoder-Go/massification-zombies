@@ -3,17 +3,23 @@ extends Node2D
 @export var life = 100;
 @export var direction: int;
 @export var texture: AnimatedSprite2D;
-
-@onready var delays: Timer = $Delay;
-@onready var dead: Timer = $DeadTime;
-
+@export var delays: Timer;
+@export var dead: Timer;
+@export var directions: Dictionary[String,RayCast2D] = {
+	"right": null,
+	"left": null,
+	"up": null,
+	"down": null
+};
+@export var hunter_core: Node2D;
+@export var lifeBar: ProgressBar;
 @export var is_dead = false;
 
 func init() -> void:
 	direction = randi_range(0,4);
 	delays.timeout.connect(delay);
 	dead.timeout.connect(dead_func);
-	$LifeBar.set_value_no_signal(life);
+	lifeBar.set_value_no_signal(life);
 
 func dead_func():
 	var charac:CharacterBody2D = get_parent();
@@ -23,7 +29,7 @@ func update():
 	if is_dead:
 		return
 		
-	$LifeBar.set_value_no_signal(life);
+	lifeBar.set_value_no_signal(life);
 	
 	if life <= 0:
 		dead.start();
@@ -31,13 +37,13 @@ func update():
 		texture.play("dead");
 		return;
 	
-	if $Right.is_colliding():
+	if directions["right"].is_colliding():
 		direction = 3;
-	elif $Up.is_colliding():
+	elif directions["up"].is_colliding():
 		direction = 4;
-	elif $Left.is_colliding():
+	elif directions["left"].is_colliding():
 		direction = 1;
-	elif $Down.is_colliding():
+	elif directions["down"].is_colliding():
 		direction = 2;
 
 func delay():
@@ -51,20 +57,20 @@ func knockback(damage: int):
 func damage(damage: int):
 	life = clampi(life-damage,0,100);
 	
-func move():
+func mov_without_players():
 	var velocity: Vector2;
 	
 	match direction:
 		0:
 			velocity = Vector2.ZERO;
 		1:
-			velocity = $Right.target_position;
+			velocity = directions["right"].target_position;
 		2:
-			velocity = $Up.target_position;
+			velocity = directions["up"].target_position;
 		3:
-			velocity = $Left.target_position;
+			velocity = directions["left"].target_position;
 		4:
-			velocity = $Down.target_position;
+			velocity = directions["down"].target_position;
 	
 	if direction == 1:
 		texture.flip_h = false;
@@ -72,3 +78,11 @@ func move():
 		texture.flip_h = true;
 	
 	return velocity;
+	
+func move():
+	var player = hunter_core.player;
+	
+	if player == null:
+		return mov_without_players()
+		
+	return hunter_core.move_with_player();
