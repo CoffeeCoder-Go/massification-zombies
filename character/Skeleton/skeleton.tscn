@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c4dih57dc2a5a" path="res://assets/character/Skeleton/idle.png" id="1_73cx6"]
 [ext_resource type="Script" uid="uid://cxsjlr20kve2b" path="res://character/Skeleton/skeleton.gd" id="1_tsdx0"]
+[ext_resource type="Texture2D" uid="uid://c0if3mnvrbuuv" path="res://assets/character/Skeleton/attacking.png" id="3_83l11"]
 [ext_resource type="Texture2D" uid="uid://dq8s5try5xv8q" path="res://assets/character/Skeleton/knockback.png" id="3_rayxo"]
 [ext_resource type="Texture2D" uid="uid://lrahxkmt82ts" path="res://assets/character/Skeleton/walking.png" id="3_y7eqy"]
 [ext_resource type="StyleBox" uid="uid://88ysq2dcqs2w" path="res://styles/life_bar/background.tres" id="4_ghlk7"]
@@ -14,6 +15,18 @@ radius = 64.00781
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_my35s"]
 size = Vector2(10, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7m83"]
+atlas = ExtResource("3_83l11")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olgdn"]
+atlas = ExtResource("3_83l11")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qpv2"]
+atlas = ExtResource("3_83l11")
+region = Rect2(0, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_awqx2"]
 atlas = ExtResource("3_rayxo")
@@ -73,6 +86,20 @@ region = Rect2(0, 64, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rayxo"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7m83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olgdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qpv2")
+}],
+"loop": false,
+"name": &"attacking",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_awqx2")
@@ -137,23 +164,23 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ghlk7"]
-size = Vector2(8, 12)
+size = Vector2(8, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83l11"]
+size = Vector2(12, 29)
 
 [node name="Skeleton" type="CharacterBody2D" unique_id=1307460418]
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_tsdx0")
 
-[node name="Hunter" type="Node2D" parent="." unique_id=870098200 node_paths=PackedStringArray("area", "enemy", "directions")]
+[node name="Hunter" type="Node2D" parent="." unique_id=870098200 node_paths=PackedStringArray("area", "texture", "right_hurtbox", "left_hurtbox", "attack_delay")]
 script = ExtResource("8_weyjy")
 area = NodePath("HunterInitArea")
-enemy = NodePath("..")
-directions = {
-"down": NodePath("../Core/Down"),
-"left": NodePath("../Core/Left"),
-"right": NodePath("../Core/Right"),
-"up": NodePath("../Core/Up")
-}
+texture = NodePath("../Texture")
+right_hurtbox = NodePath("../RightHurtbox")
+left_hurtbox = NodePath("../LeftHurtbox")
+attack_delay = NodePath("../AttackDelay")
 
 [node name="HunterInitArea" type="Area2D" parent="Hunter" unique_id=2026523030]
 collision_layer = 2
@@ -168,11 +195,12 @@ shape = SubResource("RectangleShape2D_my35s")
 
 [node name="Texture" type="AnimatedSprite2D" parent="." unique_id=2050112141]
 sprite_frames = SubResource("SpriteFrames_rayxo")
-animation = &"idle"
+animation = &"attacking"
 autoplay = "idle"
+frame_progress = 0.9121144
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=129738583]
-position = Vector2(0, -4)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_ghlk7")
 
 [node name="Core" type="Node2D" parent="." unique_id=1929428638 node_paths=PackedStringArray("texture", "delays", "dead", "directions", "hunter_core", "lifeBar")]
@@ -224,5 +252,24 @@ wait_time = 2.0
 one_shot = true
 
 [node name="KnockbackTime" type="Timer" parent="." unique_id=1542349529]
+wait_time = 3.0
+one_shot = true
+
+[node name="RightHurtbox" type="Area2D" parent="." unique_id=803177493]
+collision_layer = 8
+
+[node name="Collision" type="CollisionShape2D" parent="RightHurtbox" unique_id=2111057496]
+position = Vector2(7, -4.5)
+shape = SubResource("RectangleShape2D_83l11")
+
+[node name="LeftHurtbox" type="Area2D" parent="." unique_id=1486467378]
+position = Vector2(-12, 0)
+collision_layer = 8
+
+[node name="Collision" type="CollisionShape2D" parent="LeftHurtbox" unique_id=1724530376]
+position = Vector2(7, -4.5)
+shape = SubResource("RectangleShape2D_83l11")
+
+[node name="AttackDelay" type="Timer" parent="." unique_id=1343822910]
 wait_time = 3.0
 one_shot = true

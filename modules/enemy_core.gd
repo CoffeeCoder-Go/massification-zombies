@@ -1,10 +1,16 @@
 extends Node2D
 
+enum DIRECTION {
+	LEFT = 1,
+	RIGHT = 0
+}
+
 @export var life = 100;
 @export var direction: int;
 @export var texture: AnimatedSprite2D;
 @export var delays: Timer;
 @export var dead: Timer;
+@export var flip_direction: DIRECTION;
 @export var directions: Dictionary[String,RayCast2D] = {
 	"right": null,
 	"left": null,
@@ -14,6 +20,7 @@ extends Node2D
 @export var hunter_core: Node2D;
 @export var lifeBar: ProgressBar;
 @export var is_dead = false;
+
 
 func init() -> void:
 	direction = randi_range(0,4);
@@ -36,6 +43,8 @@ func update():
 		is_dead = true;
 		texture.play("dead");
 		return;
+		
+	texture.flip_h = bool(flip_direction);
 	
 	if directions["right"].is_colliding():
 		direction = 3;
@@ -45,6 +54,8 @@ func update():
 		direction = 1;
 	elif directions["down"].is_colliding():
 		direction = 2;
+		
+	
 
 func delay():
 	direction = randi_range(0,4);
@@ -72,10 +83,10 @@ func mov_without_players():
 		4:
 			velocity = directions["down"].target_position;
 	
-	if direction == 1:
-		texture.flip_h = false;
-	elif direction == 3:
-		texture.flip_h = true;
+	if direction == 3:
+		flip_direction = DIRECTION.LEFT;
+	elif direction == 1:
+		flip_direction = DIRECTION.RIGHT;
 	
 	return velocity;
 	

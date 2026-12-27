@@ -149,7 +149,8 @@ autoplay = "idle"
 zoom = Vector2(4, 4)
 
 [node name="RightHurtbox" type="Area2D" parent="." unique_id=299215512]
-collision_mask = 6
+collision_layer = 8
+collision_mask = 2
 
 [node name="Collision" type="CollisionShape2D" parent="RightHurtbox" unique_id=1062522901]
 position = Vector2(6, -3.75)
@@ -159,7 +160,8 @@ debug_color = Color(0.99607843, 0, 0.1764706, 0.20784314)
 
 [node name="LeftHurtbox" type="Area2D" parent="." unique_id=194056612]
 position = Vector2(2, -2)
-collision_mask = 6
+collision_layer = 8
+collision_mask = 2
 
 [node name="Collision" type="CollisionShape2D" parent="LeftHurtbox" unique_id=91828277]
 position = Vector2(-6, -2)
