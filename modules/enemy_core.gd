@@ -1,16 +1,14 @@
 extends Node2D
 
-enum DIRECTION {
-	LEFT = 1,
-	RIGHT = 0
-}
+# Passar tudo isto para outro no
+
 
 @export var life = 100;
 @export var direction: int;
 @export var texture: AnimatedSprite2D;
 @export var delays: Timer;
 @export var dead: Timer;
-@export var flip_direction: DIRECTION;
+
 @export var directions: Dictionary[String,RayCast2D] = {
 	"right": null,
 	"left": null,
@@ -44,7 +42,7 @@ func update():
 		texture.play("dead");
 		return;
 		
-	texture.flip_h = bool(flip_direction);
+	texture.update();
 	
 	if directions["right"].is_colliding():
 		direction = 3;
@@ -84,9 +82,9 @@ func mov_without_players():
 			velocity = directions["down"].target_position;
 	
 	if direction == 3:
-		flip_direction = DIRECTION.LEFT;
+		texture.flip_direction = texture.DIRECTION.LEFT;
 	elif direction == 1:
-		flip_direction = DIRECTION.RIGHT;
+		texture.flip_direction = texture.DIRECTION.RIGHT;
 	
 	return velocity;
 	

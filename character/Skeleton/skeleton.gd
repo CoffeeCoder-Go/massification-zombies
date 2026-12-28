@@ -56,12 +56,10 @@ func go_to_knockback_state(damage: int):
 	state = STATE.KNOCKBACK;
 
 func go_to_attacking_state():
-	
 	state = STATE.ATTACKING;
 	$Texture.play("attacking");
 
 func attacking_state():
-	$Hunter.update_direction();
 	$Hunter.attack();
 	
 	if not $Hunter.can_attack() and not $Texture.is_playing():
@@ -78,6 +76,7 @@ func idle_state():
 	
 	if $Hunter.can_attack():
 		go_to_attacking_state();
+		
 func walking_state():
 	velocity = core.move();
 	

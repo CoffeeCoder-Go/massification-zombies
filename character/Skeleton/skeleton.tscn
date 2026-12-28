@@ -8,6 +8,7 @@
 [ext_resource type="StyleBox" uid="uid://88ysq2dcqs2w" path="res://styles/life_bar/background.tres" id="4_ghlk7"]
 [ext_resource type="StyleBox" uid="uid://bhj7i41a4fgdl" path="res://styles/life_bar/fill.tres" id="5_rayxo"]
 [ext_resource type="Script" uid="uid://sjry2k8t1vw8" path="res://modules/enemy_core.gd" id="5_s4d1g"]
+[ext_resource type="Script" uid="uid://c4s7kvp1vljus" path="res://modules/texture_module.gd" id="7_ump4f"]
 [ext_resource type="Script" uid="uid://bf7ufafyw2oec" path="res://modules/hunter_core.gd" id="8_weyjy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_weyjy"]
@@ -198,6 +199,7 @@ sprite_frames = SubResource("SpriteFrames_rayxo")
 animation = &"attacking"
 autoplay = "idle"
 frame_progress = 0.9121144
+script = ExtResource("7_ump4f")
 
 [node name="Hitbox" type="CollisionShape2D" parent="." unique_id=129738583]
 position = Vector2(0, 1)

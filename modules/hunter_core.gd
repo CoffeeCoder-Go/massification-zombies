@@ -19,10 +19,7 @@ func attack():
 	if player == null:
 		return
 	
-	var local_player_position = to_local(player.position);
-	
-	if local_player_position.x < 0:
-		texture.flip_h = true
+	update_direction();
 	
 	if can_attack():
 		can_attack_after_delay = false;
@@ -48,7 +45,7 @@ func update_direction():
 	print(local_player_position.x);
 	
 	if local_player_position.x < 0:
-		texture.flip_h = true
+		texture.flip_direction = texture.DIRECTION.LEFT;
 
 func move_with_player():
 	if player == null:
@@ -60,10 +57,7 @@ func move_with_player():
 	if distance < 20:
 		return Vector2.ZERO;
 	
-	if local_player_position.x < 0:
-		texture.flip_h = true;
-	elif local_player_position.x > 0:
-		texture.flip_h = false; 
+	update_direction();
 	
 	return local_player_position;
 	
