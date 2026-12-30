@@ -7,9 +7,8 @@ enum STATE {
 };
 
 enum DIRECTION {
-	LEFT = -1,
-	NO = 0,
-	RIGHT = 1
+	LEFT = 1,
+	RIGHT = 0
 }
 
 const SPEED = 50.0;
@@ -17,17 +16,21 @@ const SPEED = 50.0;
 @export var direction: DIRECTION = 0;
 
 func _ready() -> void:
-	$RightHurtbox.body_entered.connect(hit)
-	$LeftHurtbox.body_entered.connect(hit)
+	$Hurtbox/Collision.disabled = true;
+	$Hurtbox.body_entered.connect(hit)
 	
 
 func hit(body:Node2D):
 	if body is CharacterBody2D and body.name != "Player":
-		body.core.damage(50);
-		body.go_to_knockback_state(50*direction);
+		if direction == DIRECTION.LEFT:
+			body.go_to_knockback_state(-50);
+		else:
+			body.go_to_knockback_state(50)
 		$Hit.play();
 	
 func _physics_process(delta: float) -> void:
+	$Hurtbox/Collision.disabled = true;
+	$Texture.flip_h = bool(direction);
 	
 	match current_state:
 		STATE.IDLE:
@@ -53,15 +56,11 @@ func go_to_fighting_state():
 	
 
 func fighting_end():
-	$RightHurtbox/Collision.disabled = true;
-	$LeftHurtbox/Collision.disabled = true;
-	go_to_idle_state();
+	if $Texture.animation == &"fighting":
+		go_to_idle_state();
 
 func fighting_state():
-	if not $Texture.flip_h:
-		$RightHurtbox/Collision.disabled = false;
-	else:
-		$LeftHurtbox/Collision.disabled = false;
+	$Hurtbox/Collision.disabled = false;
 	$Texture.animation_finished.connect(fighting_end);
 
 func idle_state():
@@ -90,10 +89,8 @@ func move():
 		velocity = Vector2.ZERO;
 	
 	if direction_input.x < 0:
-		$Texture.flip_h = true;
 		direction = DIRECTION.LEFT;
 	elif direction_input.x > 0:
-		$Texture.flip_h = false;
 		direction = DIRECTION.RIGHT;
 		
 	

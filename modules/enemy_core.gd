@@ -31,10 +31,9 @@ func dead_func():
 	charac.queue_free();
 
 func update():
+	lifeBar.set_value_no_signal(life);
 	if is_dead:
 		return
-		
-	lifeBar.set_value_no_signal(life);
 	
 	if life <= 0:
 		dead.start();
@@ -60,6 +59,7 @@ func delay():
 
 func knockback(damage: int):
 	var velocity;
+	damage(abs(damage));
 	velocity = Vector2(damage,0);
 	return velocity
 

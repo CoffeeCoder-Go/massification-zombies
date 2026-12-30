@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://bvo508wfiutcn" path="res://assets/character/Catos/idle.png" id="2_rfk3f"]
 [ext_resource type="Texture2D" uid="uid://eh4h87ml28jy" path="res://assets/character/Catos/running.png" id="3_8o214"]
 [ext_resource type="AudioStream" uid="uid://dleanhsix35s0" path="res://assets/sounds/hit.mp3" id="5_k2ils"]
+[ext_resource type="Script" uid="uid://dvhp2sb83kihd" path="res://character/Catos/state_machine.gd" id="6_nl1a8"]
+[ext_resource type="Script" uid="uid://b5vsjgswqp5nv" path="res://character/Catos/idle.gd" id="7_goy3a"]
+[ext_resource type="Script" uid="uid://bioge1qvlr1lw" path="res://character/Catos/fight.gd" id="8_goy3a"]
+[ext_resource type="Script" uid="uid://4i5d8xurlsnt" path="res://character/Catos/walk.gd" id="9_fh772"]
+[ext_resource type="Script" uid="uid://laay78plsjhh" path="res://character/Catos/knock.gd" id="10_fh772"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nru0y"]
 size = Vector2(13, 5)
@@ -126,7 +131,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bd3tc"]
-size = Vector2(10, 5.5)
+size = Vector2(19, 6.5)
 
 [node name="Player" type="CharacterBody2D" unique_id=653638085]
 collision_mask = 6
@@ -148,28 +153,36 @@ autoplay = "idle"
 [node name="Camera" type="Camera2D" parent="." unique_id=1162213574]
 zoom = Vector2(4, 4)
 
-[node name="RightHurtbox" type="Area2D" parent="." unique_id=299215512]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=299215512]
 collision_layer = 8
 collision_mask = 2
 
-[node name="Collision" type="CollisionShape2D" parent="RightHurtbox" unique_id=1062522901]
-position = Vector2(6, -3.75)
+[node name="Collision" type="CollisionShape2D" parent="Hurtbox" unique_id=1062522901]
+position = Vector2(1.5, -3.25)
 shape = SubResource("RectangleShape2D_bd3tc")
-disabled = true
-debug_color = Color(0.99607843, 0, 0.1764706, 0.20784314)
-
-[node name="LeftHurtbox" type="Area2D" parent="." unique_id=194056612]
-position = Vector2(2, -2)
-collision_layer = 8
-collision_mask = 2
-
-[node name="Collision" type="CollisionShape2D" parent="LeftHurtbox" unique_id=91828277]
-position = Vector2(-6, -2)
-shape = SubResource("RectangleShape2D_bd3tc")
-disabled = true
 debug_color = Color(0.99607843, 0, 0.1764706, 0.20784314)
 
 [node name="Hit" type="AudioStreamPlayer" parent="." unique_id=557909262]
 stream = ExtResource("5_k2ils")
 volume_db = 11.09
 pitch_scale = 90.0
+
+[node name="StateMachine" type="Node" parent="." unique_id=2128524942]
+script = ExtResource("6_nl1a8")
+metadata/_custom_type_script = "uid://bwxnlpc6lkc3h"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1817288137]
+script = ExtResource("7_goy3a")
+metadata/_custom_type_script = "uid://bywtrunfac5q4"
+
+[node name="Fight" type="Node" parent="StateMachine" unique_id=290327295]
+script = ExtResource("8_goy3a")
+metadata/_custom_type_script = "uid://bywtrunfac5q4"
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=689907423]
+script = ExtResource("9_fh772")
+metadata/_custom_type_script = "uid://bywtrunfac5q4"
+
+[node name="Knock" type="Node" parent="StateMachine" unique_id=1279472364]
+script = ExtResource("10_fh772")
+metadata/_custom_type_script = "uid://bywtrunfac5q4"

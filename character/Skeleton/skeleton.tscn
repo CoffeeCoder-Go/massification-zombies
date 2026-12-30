@@ -168,19 +168,18 @@ animations = [{
 size = Vector2(8, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_83l11"]
-size = Vector2(12, 29)
+size = Vector2(26, 8)
 
 [node name="Skeleton" type="CharacterBody2D" unique_id=1307460418]
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_tsdx0")
 
-[node name="Hunter" type="Node2D" parent="." unique_id=870098200 node_paths=PackedStringArray("area", "texture", "right_hurtbox", "left_hurtbox", "attack_delay")]
+[node name="Hunter" type="Node2D" parent="." unique_id=870098200 node_paths=PackedStringArray("area", "texture", "hurtbox", "attack_delay")]
 script = ExtResource("8_weyjy")
 area = NodePath("HunterInitArea")
 texture = NodePath("../Texture")
-right_hurtbox = NodePath("../RightHurtbox")
-left_hurtbox = NodePath("../LeftHurtbox")
+hurtbox = NodePath("../Hurtbox")
 attack_delay = NodePath("../AttackDelay")
 
 [node name="HunterInitArea" type="Area2D" parent="Hunter" unique_id=2026523030]
@@ -257,19 +256,12 @@ one_shot = true
 wait_time = 3.0
 one_shot = true
 
-[node name="RightHurtbox" type="Area2D" parent="." unique_id=803177493]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1486467378]
+position = Vector2(-7, 0)
 collision_layer = 8
 
-[node name="Collision" type="CollisionShape2D" parent="RightHurtbox" unique_id=2111057496]
-position = Vector2(7, -4.5)
-shape = SubResource("RectangleShape2D_83l11")
-
-[node name="LeftHurtbox" type="Area2D" parent="." unique_id=1486467378]
-position = Vector2(-12, 0)
-collision_layer = 8
-
-[node name="Collision" type="CollisionShape2D" parent="LeftHurtbox" unique_id=1724530376]
-position = Vector2(7, -4.5)
+[node name="Collision" type="CollisionShape2D" parent="Hurtbox" unique_id=1724530376]
+position = Vector2(7, -1)
 shape = SubResource("RectangleShape2D_83l11")
 
 [node name="AttackDelay" type="Timer" parent="." unique_id=1343822910]

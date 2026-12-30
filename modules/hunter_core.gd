@@ -3,14 +3,17 @@ extends Node2D
 @export var area: Area2D;
 @export var texture: AnimatedSprite2D;
 @onready var player: CharacterBody2D;
-@export var right_hurtbox: Area2D;
-@export var left_hurtbox: Area2D;
+@export var hurtbox: Area2D;
 @export var attack_delay: Timer;
 @onready var can_attack_after_delay = true;
 
 func _ready() -> void:
 	area.body_entered.connect(someone_entered);
 	attack_delay.timeout.connect(turn_attack);
+	hurtbox.area_entered.connect(damage);
+	
+func damage(body:CharacterBody2D):
+	pass	
 	
 func turn_attack():
 	can_attack_after_delay = true;
@@ -46,6 +49,8 @@ func update_direction():
 	
 	if local_player_position.x < 0:
 		texture.flip_direction = texture.DIRECTION.LEFT;
+	elif local_player_position.x > 0:
+		texture.flip_direction = texture.DIRECTION.RIGHT;
 
 func move_with_player():
 	if player == null:
