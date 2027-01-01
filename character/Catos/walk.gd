@@ -1,4 +1,4 @@
-extends State
+extends Node
 
 @export var texture: AnimatedSprite2D;
 
